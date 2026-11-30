@@ -12,6 +12,32 @@ let state = loadState();
 let scanner = null;
 let currentQrStaff = null;
 
+// Demo-only sign-in gate. Real authentication must be enforced by Supabase/server rules.
+const ADMIN_USERNAME="admin";
+const ADMIN_PASSWORD="admin";
+function showAdminApp(){ $("loginScreen").hidden=true; $("adminApp").hidden=false; }
+if(sessionStorage.getItem("damsam_admin_logged_in")==="yes") showAdminApp();
+$("adminLoginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const username=$("adminUsername").value.trim();
+  const password=$("adminPassword").value;
+  if(username===ADMIN_USERNAME && password===ADMIN_PASSWORD){
+    sessionStorage.setItem("damsam_admin_logged_in","yes");
+    $("loginError").textContent="";
+    showAdminApp();
+  }else{
+    $("loginError").textContent="Incorrect username or password. Please try again.";
+    $("adminPassword").value="";
+    $("adminPassword").focus();
+  }
+});
+$("adminLogout").addEventListener("click",()=>{
+  sessionStorage.removeItem("damsam_admin_logged_in");
+  $("adminApp").hidden=true;
+  $("loginScreen").hidden=false;
+  $("adminLoginForm").reset();
+});
+
 function loadState(){
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY));
@@ -130,7 +156,7 @@ document.querySelectorAll("[data-close-modal]").forEach(b=>b.addEventListener("c
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
 $("productForm").addEventListener("submit",e=>{e.preventDefault();const id=$("productId").value;const p={id:id||"p_"+Date.now(),name:$("productName").value.trim(),category:$("productCategory").value.trim(),unit:$("productUnit").value.trim(),cost:Number($("productCost").value),price:Number($("productPrice").value),qty:Number($("productQty").value),min:Number($("productMin").value)};if(!p.name||!p.category||!p.unit||[p.cost,p.price,p.qty,p.min].some(n=>!Number.isFinite(n)||n<0)){toast("Check the product details.");return;}if(id){const old=state.products.find(x=>x.id===id);if(old&&old.qty!==p.qty){const diff=p.qty-Number(old.qty);state.movements.unshift({id:"mv_"+Date.now(),productId:id,productName:p.name,type:"adjustment",typeLabel:"Edit adjustment",quantity:Math.abs(diff),quantityLabel:(diff>=0?"+":"−")+Math.abs(diff)+" "+p.unit,note:"Quantity changed while editing",createdAt:new Date().toISOString()});}state.products=state.products.map(x=>x.id===id?p:x);}else state.products.unshift(p);save();closeModal();toast("Product saved.");});
 $("movementForm").addEventListener("submit",e=>{e.preventDefault();try{recordMovement($("movementProduct").value,$("movementType").value,$("movementQty").value,$("movementNote").value.trim());$("movementForm").reset();closeModal();toast("Stock movement recorded.");}catch(err){toast(err.message);}});
-$("staffForm").addEventListener("submit",e=>{e.preventDefault();const id=$("staffId").value,pin=$("staffPin").value.trim();if(pin&&!/^\d{4,6}$/.test(pin)){toast("PIN must contain 4 to 6 digits.");return;}const person={id:id||"STF-"+Math.random().toString(36).slice(2,8).toUpperCase(),name:$("staffName").value.trim(),phone:$("staffPhone").value.trim(),role:$("staffRole").value,pin,active:true};if(!person.name){toast("Enter the staff name.");return;}if(id)state.staff=state.staff.map(s=>s.id===id?{...s,...person}:s);else state.staff.unshift(person);save();closeModal();toast("Staff profile saved. Generate their QR code.");if(!id)openQr(person.id);});
+$("staffForm").addEventListener("submit",e=>{e.preventDefault();const id=$("staffId").value;const person={id:id||"STF-"+Math.random().toString(36).slice(2,8).toUpperCase(),name:$("staffName").value.trim(),phone:$("staffPhone").value.trim(),role:$("staffRole").value,active:true};if(!person.name){toast("Enter the staff name.");return;}if(id)state.staff=state.staff.map(s=>s.id===id?{...s,...person}:s);else state.staff.unshift(person);save();closeModal();toast("Staff profile saved. Generate their QR code.");if(!id)openQr(person.id);});
 $("inventoryRows").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.editProduct)editProduct(b.dataset.editProduct);if(b.dataset.addStock){$("movementProduct").value=b.dataset.addStock;$("movementType").value="in";openModal("movementModal");}if(b.dataset.deleteProduct&&confirm("Delete this product? Its historical movement records will remain.")){state.products=state.products.filter(p=>p.id!==b.dataset.deleteProduct);save();toast("Product deleted.");}});
 $("staffGrid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=state.staff.find(x=>x.id===b.dataset.editStaff);if(b.dataset.showQr)openQr(b.dataset.showQr);if(s){$("staffId").value=s.id;$("staffName").value=s.name;$("staffPhone").value=s.phone;$("staffRole").value=s.role;$("staffModalTitle").textContent="Edit staff member";openModal("staffModal");}if(b.dataset.deactivateStaff&&confirm("Deactivate this staff member? They will no longer be able to clock in.")){state.staff=state.staff.map(x=>x.id===b.dataset.deactivateStaff?{...x,active:false}:x);save();toast("Staff member deactivated.");}});
 $("downloadQr").addEventListener("click",()=>{const canvas=$("staffQr").querySelector("canvas");const img=$("staffQr").querySelector("img");const url=canvas?canvas.toDataURL("image/png"):img?.src;if(!url){toast("QR code is not ready.");return;}const a=document.createElement("a");a.href=url;a.download=(currentQrStaff?.name||"staff").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+"-attendance-qr.png";a.click();});
