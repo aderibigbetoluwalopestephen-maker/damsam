@@ -13,7 +13,20 @@
   <script src="https://unpkg.com/html5-qrcode"></script>
 </head>
 <body>
-<div class="app-shell">
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="adminLoginForm">
+    <div class="login-brand"><span class="brand-icon">D</span><span><strong>DAMSAM</strong><small>TREATS · ADMIN</small></span></div>
+    <span class="eyebrow">SECURE WORKSPACE</span>
+    <h1>Admin sign in</h1>
+    <p>Sign in to manage products, stock and staff.</p>
+    <label>Username<input id="adminUsername" name="username" autocomplete="username" required placeholder="Enter username"></label>
+    <label>Password<input id="adminPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+    <p class="login-error" id="loginError" role="alert"></p>
+    <button class="btn btn-primary login-submit" type="submit">Sign in to dashboard</button>
+    <small class="login-hint">Default demo login: admin / admin</small>
+  </form>
+</div>
+<div class="app-shell" id="adminApp" hidden>
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="index.html"><span class="brand-icon">D</span><span><strong>DAMSAM</strong><small>TREATS · ADMIN</small></span></a>
     <div class="side-label">WORKSPACE</div>
@@ -28,7 +41,7 @@
     <div class="sidebar-bottom"><div class="store-status"><i></i><span><b>Damsam Treats</b><small>Ibadan · 24-hour service</small></span></div><a href="index.html" class="back-link">← View public website</a></div>
   </aside>
   <main class="main-area">
-    <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><div><span class="top-eyebrow">DAMSAM TREATS / MANAGEMENT</span><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><span class="admin-avatar">A</span></div></header>
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><div><span class="top-eyebrow">DAMSAM TREATS / MANAGEMENT</span><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><span class="admin-avatar">A</span><button class="logout-button" id="adminLogout" type="button">Log out</button></div></header>
     <div class="content-area">
       <section class="view active" id="view-dashboard">
         <div class="welcome-row"><div><h2>Business overview</h2><p>Here’s what’s happening with your store today.</p></div><button class="btn btn-primary" data-open-modal="productModal">＋ Add product</button></div>
