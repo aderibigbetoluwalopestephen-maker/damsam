@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24160f">
+  <title>DAMSAM TREATS | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html"><span class="brand-icon">D</span><span><strong>DAMSAM</strong><small>TREATS · ADMIN</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-view="inventory"><span>▤</span> Inventory</button>
+      <button class="nav-link" data-view="movements"><span>⇄</span> Stock movements</button>
+      <button class="nav-link" data-view="staff"><span>♙</span> Staff management</button>
+      <button class="nav-link" data-view="attendance"><span>▣</span> QR attendance</button>
+      <button class="nav-link" data-view="reports"><span>▥</span> Reports</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="store-status"><i></i><span><b>Damsam Treats</b><small>Ibadan · 24-hour service</small></span></div><a href="index.html" class="back-link">← View public website</a></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><div><span class="top-eyebrow">DAMSAM TREATS / MANAGEMENT</span><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><span class="admin-avatar">A</span></div></header>
+    <div class="content-area">
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row"><div><h2>Business overview</h2><p>Here’s what’s happening with your store today.</p></div><button class="btn btn-primary" data-open-modal="productModal">＋ Add product</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon orange">▤</span><span class="stat-label">TOTAL PRODUCTS</span><strong id="statProducts">0</strong><small>Products in inventory</small></article>
+          <article class="stat-card"><span class="stat-icon gold">₦</span><span class="stat-label">STOCK VALUE</span><strong id="statValue">₦0</strong><small>Based on unit cost</small></article>
+          <article class="stat-card"><span class="stat-icon red">!</span><span class="stat-label">LOW / OUT OF STOCK</span><strong id="statLow">0</strong><small>Needs attention</small></article>
+          <article class="stat-card"><span class="stat-icon green">♙</span><span class="stat-label">ACTIVE STAFF</span><strong id="statStaff">0</strong><small>Registered team members</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Stock health</h3><p>Current inventory status</p></div><button class="text-button" data-go="inventory">View inventory →</button></div><div id="stockHealth" class="stock-health"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Today's attendance</h3><p>Staff clock-in summary</p></div><button class="text-button" data-go="attendance">View attendance →</button></div><div class="attendance-summary"><div><strong id="presentToday">0</strong><span>Clocked in</span></div><div><strong id="completedToday">0</strong><span>Clocked out</span></div><div><strong id="notInToday">0</strong><span>Not clocked in</span></div></div><div id="recentAttendance" class="mini-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Recent stock activity</h3><p>Latest stock in, stock out and adjustments</p></div><button class="text-button" data-go="movements">All movements →</button></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>TYPE</th><th>QUANTITY</th><th>DATE</th></tr></thead><tbody id="recentMovements"></tbody></table></div></article>
+        <p class="demo-note">Prototype mode: information is stored in this browser only. Connect your database before using this for live business records.</p>
+      </section>
+
+      <section class="view" id="view-inventory">
+        <div class="welcome-row"><div><h2>Inventory</h2><p>Manage products, quantities and reorder levels.</p></div><button class="btn btn-primary" data-open-modal="productModal">＋ Add product</button></div>
+        <div class="toolbar"><input id="productSearch" type="search" placeholder="Search product name or category…"><select id="stockFilter"><option value="all">All stock levels</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="healthy">In stock</option></select></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>UNIT COST</th><th>SELLING PRICE</th><th>QUANTITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="inventoryRows"></tbody></table></div><div class="empty-state hidden" id="inventoryEmpty">No products found. Add your first product to get started.</div></article>
+      </section>
+
+      <section class="view" id="view-movements">
+        <div class="welcome-row"><div><h2>Stock movements</h2><p>Record purchases, usage, sales and corrections.</p></div><button class="btn btn-primary" data-open-modal="movementModal">＋ Record movement</button></div>
+        <div class="toolbar"><input id="movementSearch" type="search" placeholder="Search product…"><select id="movementFilter"><option value="all">All movement types</option><option value="in">Stock in</option><option value="out">Stock out</option><option value="adjustment">Adjustment</option></select></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>DATE & TIME</th><th>PRODUCT</th><th>MOVEMENT</th><th>QUANTITY</th><th>NOTE</th></tr></thead><tbody id="movementRows"></tbody></table></div><div class="empty-state hidden" id="movementEmpty">No stock movements recorded yet.</div></article>
+      </section>
+
+      <section class="view" id="view-staff">
+        <div class="welcome-row"><div><h2>Staff management</h2><p>Register your team and create their unique attendance QR codes.</p></div><button class="btn btn-primary" data-open-modal="staffModal">＋ Add staff</button></div>
+        <div class="toolbar"><input id="staffSearch" type="search" placeholder="Search staff name or role…"><span class="toolbar-hint">Each staff member has a unique QR identity.</span></div>
+        <div class="staff-grid" id="staffGrid"></div><div class="empty-state hidden panel" id="staffEmpty">No staff registered yet. Add a staff member to generate their QR code.</div>
+      </section>
+
+      <section class="view" id="view-attendance">
+        <div class="welcome-row"><div><h2>QR attendance</h2><p>Scan a staff QR code to clock them in or out.</p></div><button class="btn btn-primary" id="startScanner">▣ Start QR scanner</button></div>
+        <div class="attendance-layout"><article class="panel scanner-panel"><div class="panel-heading"><div><h3>Attendance scanner</h3><p>Allow camera access to scan a staff QR code.</p></div><span class="live-pill">● READY</span></div><div id="qrReader"><div class="scanner-placeholder"><span>▣</span><b>Camera scanner is ready</b><small>Click “Start QR scanner” and allow camera access.</small></div></div><div class="scanner-actions"><button class="btn btn-outline" id="stopScanner" disabled>Stop scanner</button></div><div id="scanFeedback" class="scan-feedback">No scan yet.</div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Manual attendance</h3><p>Alternative for devices without a camera.</p></div></div><label class="field-label">Select staff member<select id="manualStaff"><option value="">Choose staff…</option></select></label><button class="btn btn-primary full-btn" id="manualClock">Clock in / out</button><div class="help-box">A staff member can only have one open shift at a time. The next valid scan records their clock-out.</div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Attendance log</h3><p>Today's and previous attendance records</p></div><input id="attendanceDate" type="date" class="date-input"></div><div class="table-wrap"><table><thead><tr><th>STAFF</th><th>DATE</th><th>CLOCK IN</th><th>CLOCK OUT</th><th>HOURS</th><th>STATUS</th></tr></thead><tbody id="attendanceRows"></tbody></table></div><div class="empty-state hidden" id="attendanceEmpty">No attendance records for this date.</div></article>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="welcome-row"><div><h2>Reports</h2><p>Review stock and attendance records for your selected period.</p></div><button class="btn btn-outline" id="exportReport">↓ Export CSV</button></div>
+        <div class="report-grid"><article class="panel report-card"><span class="stat-label">TOTAL STOCK UNITS</span><strong id="reportUnits">0</strong><small>Across all products</small></article><article class="panel report-card"><span class="stat-label">TOTAL STOCK VALUE</span><strong id="reportValue">₦0</strong><small>Estimated cost value</small></article><article class="panel report-card"><span class="stat-label">MOVEMENTS THIS MONTH</span><strong id="reportMovements">0</strong><small>Stock transactions</small></article><article class="panel report-card"><span class="stat-label">SHIFTS THIS MONTH</span><strong id="reportShifts">0</strong><small>Attendance sessions</small></article></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Low stock report</h3><p>Products at or below their reorder level</p></div></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>AVAILABLE</th><th>REORDER LEVEL</th><th>STATUS</th></tr></thead><tbody id="lowStockRows"></tbody></table></div></article>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <section class="modal" id="productModal"><div class="modal-head"><div><span class="eyebrow">INVENTORY</span><h2 id="productModalTitle">Add product</h2></div><button class="icon-close" data-close-modal>×</button></div><form id="productForm" class="modal-form"><input type="hidden" id="productId"><label>Product name<input id="productName" required maxlength="90" placeholder="e.g. Chicken breast"></label><div class="form-row"><label>Category<input id="productCategory" required placeholder="e.g. Meat, Drinks"></label><label>Unit<input id="productUnit" required value="unit" placeholder="e.g. pack, kg"></label></div><div class="form-row"><label>Unit cost (₦)<input id="productCost" type="number" min="0" step="0.01" required></label><label>Selling price (₦)<input id="productPrice" type="number" min="0" step="0.01" required></label></div><div class="form-row"><label>Opening quantity<input id="productQty" type="number" min="0" step="0.01" value="0" required></label><label>Low-stock level<input id="productMin" type="number" min="0" step="0.01" value="5" required></label></div><div class="modal-actions"><button type="button" class="btn btn-outline" data-close-modal>Cancel</button><button class="btn btn-primary" type="submit">Save product</button></div></form></section>
+  <section class="modal" id="movementModal"><div class="modal-head"><div><span class="eyebrow">INVENTORY</span><h2>Record stock movement</h2></div><button class="icon-close" data-close-modal>×</button></div><form id="movementForm" class="modal-form"><label>Product<select id="movementProduct" required><option value="">Choose product…</option></select></label><div class="form-row"><label>Movement type<select id="movementType"><option value="in">Stock in / Purchase</option><option value="out">Stock out / Usage or sale</option><option value="adjustment">Adjustment (set balance)</option></select></label><label>Quantity<input id="movementQty" type="number" min="0.01" step="0.01" required></label></div><label>Note (optional)<input id="movementNote" maxlength="160" placeholder="Supplier, reason or reference"></label><div class="modal-actions"><button type="button" class="btn btn-outline" data-close-modal>Cancel</button><button class="btn btn-primary">Save movement</button></div></form></section>
+  <section class="modal" id="staffModal"><div class="modal-head"><div><span class="eyebrow">TEAM</span><h2 id="staffModalTitle">Add staff member</h2></div><button class="icon-close" data-close-modal>×</button></div><form id="staffForm" class="modal-form"><input type="hidden" id="staffId"><label>Full name<input id="staffName" required maxlength="90"></label><div class="form-row"><label>Phone number<input id="staffPhone" type="tel" placeholder="080…"></label><label>Role<select id="staffRole"><option>Staff</option><option>Manager</option><option>Admin</option></select></label></div><label>Attendance PIN (4–6 digits)<input id="staffPin" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" placeholder="Optional for prototype"></label><div class="modal-actions"><button type="button" class="btn btn-outline" data-close-modal>Cancel</button><button class="btn btn-primary">Save staff</button></div></form></section>
+  <section class="modal qr-modal" id="qrModal"><div class="modal-head"><div><span class="eyebrow">STAFF ID</span><h2 id="qrStaffName">Staff QR code</h2></div><button class="icon-close" data-close-modal>×</button></div><div class="qr-content"><div id="staffQr"></div><p id="qrStaffMeta"></p><small>Use this unique code at the attendance scanner.</small><button class="btn btn-primary" id="downloadQr">↓ Download QR code</button></div></section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>
