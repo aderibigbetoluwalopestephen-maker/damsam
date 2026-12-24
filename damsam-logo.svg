@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+<title id="title">Damsam Treats</title><desc id="desc">Damsam Treats logo with a chef hat, yellow plate, fork and pizza slice.</desc>
+<g transform="translate(340 8)">
+<path d="M52 82C15 75 13 28 43 20c4-32 48-33 61-6 26-22 63-3 58 28 29 19 18 61-13 67H63Z" fill="#ed1c24"/>
+<path d="M240 34c30-19 73-7 82 25l-54 88-55-28Z" fill="#ed1c24" stroke="#fff" stroke-width="10"/>
+<path d="M221 42l78 38-38 67-69-39Z" fill="#fff" stroke="#fff" stroke-width="7"/>
+<path d="M230 50l62 29-30 48-55-29Z" fill="#ed1c24"/>
+<path d="M79 99Q140 51 222 95Q290 130 273 218Q257 293 157 300L89 285Q54 260 57 190Z" fill="#ffe500"/>
+<path d="M132 120v78q0 15 16 15t16-15v-78m-49 0v47m82-47v47M148 210l-4 89m25-89 40 72" fill="none" stroke="#6f0808" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="450" y="254" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="102" letter-spacing="-5" fill="#ffe500">DAMSAM</text>
+<text x="450" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="53" letter-spacing="19" fill="#ed1c24">TREATS</text>
+</svg>
