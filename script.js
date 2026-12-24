@@ -1,6 +1,6 @@
 const products = [
-  {id:1,name:"Chicken Shawarma (Single Sausage)",category:"Shawarma",price:2700,tag:"Popular",emoji:"🌯",description:"Chicken shawarma with a single sausage.",image:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=82"},
-  {id:2,name:"Chicken Shawarma (Double Sausage)",category:"Shawarma",price:3000,tag:"Best Seller",emoji:"🌯",description:"Chicken shawarma with double sausage.",image:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=82"},
+  {id:1,name:"Chicken Sharwama (Single Sausage)",category:"Sharwama",price:2700,tag:"Popular",emoji:"🌯",description:"Chicken shawarma with a single sausage.",image:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=82"},
+  {id:2,name:"Chicken Sharwama (Double Sausage)",category:"Sharwama",price:3000,tag:"Best Seller",emoji:"🌯",description:"Chicken shawarma with double sausage.",image:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=82"},
   {id:3,name:"Pasta and Beef",category:"Pasta",price:3000,tag:"",emoji:"🍝",description:"A tasty serving of pasta with beef.",image:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=82"},
   {id:4,name:"Pasta and Chicken (Medium)",category:"Pasta",price:3800,tag:"",emoji:"🍝",description:"Medium serving of pasta with chicken.",image:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=82"},
   {id:5,name:"Pasta and Chicken (Big)",category:"Pasta",price:4000,tag:"",emoji:"🍝",description:"Big serving of pasta with chicken.",image:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=82"},
